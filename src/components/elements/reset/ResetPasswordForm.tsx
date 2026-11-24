@@ -215,6 +215,14 @@ const ResetPasswordForm = () => {
             toast.error('Password doesnt match');
             return;
         }
+        if (newPassword.length < 8) {
+            toast.error('Password must be at least 8 characters long');
+            return;
+        }
+        if (!/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword) || !/[0-9]/.test(newPassword) || !/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(newPassword)) {
+            toast.error('Password must contain uppercase, lowercase, a number, and a special character');
+            return;
+        }
         setLoading(true);
         try {
             await changePasswordWithOtp(email, otp , newPassword);
@@ -234,6 +242,15 @@ const ResetPasswordForm = () => {
 
         if (newPassword !== confirmPassword) {
             toast.error('Passwords do not match.');
+            return;
+        }
+
+        if (newPassword.length < 8) {
+            toast.error('Password must be at least 8 characters long');
+            return;
+        }
+        if (!/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword) || !/[0-9]/.test(newPassword) || !/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(newPassword)) {
+            toast.error('Password must contain uppercase, lowercase, a number, and a special character');
             return;
         }
 
@@ -386,6 +403,9 @@ const ResetPasswordForm = () => {
                             className="bg-white block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                             required
                         />
+                        <p className="text-xs text-gray-500 mt-1">
+                            Must be at least 8 characters with uppercase, lowercase, a number, and a special character.
+                        </p>
                     </div>
                     <div>
                         <label htmlFor="confirmPassword" className="text-sm font-medium text-gray-700 block mb-1">

@@ -44,7 +44,7 @@ export const PasswordSection: React.FC<PasswordSectionProps> = ({
                 </button>
             </div>
             <p className="text-xs text-gray-400 dark:text-gray-500">
-                Changing your password will sign you out of every other active session.
+                Must be at least 8 characters with uppercase, lowercase, a number, and a special character. Changing your password will sign you out of every other active session.
             </p>
         </div>
     );

@@ -647,6 +647,10 @@ const Settings = () => {
                 updates.phone = formData.phone;
             }
             if (password) {
+                if (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password) || !/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(password)) {
+                    toast.error("Password must be at least 8 characters and include uppercase, lowercase, a number, and a special character.");
+                    return;
+                }
                 updates.password = password;
             }
 

@@ -65,6 +65,18 @@ const SignUpForm = () => {
             return;
         }
 
+        if (password.length < 8) {
+            setError("Password must be at least 8 characters long");
+            setIsLoading(false);
+            return;
+        }
+
+        if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password) || !/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(password)) {
+            setError("Password must contain uppercase, lowercase, a number, and a special character");
+            setIsLoading(false);
+            return;
+        }
+
         dispatch(loginStart());
 
         try {
@@ -225,6 +237,9 @@ const SignUpForm = () => {
                             className="bg-white block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                             required
                         />
+                        <p className="text-xs text-gray-500 mt-1">
+                            Must be at least 8 characters with uppercase, lowercase, a number, and a special character.
+                        </p>
                     </div>
 
                     <div>
