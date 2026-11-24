@@ -50,8 +50,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
     poweredByHeader: false,
     env: {
-        NEXT_PUBLIC_BASE_URL: "http://localhost:3002"
-        //NEXT_PUBLIC_BASE_URL: "https://api.gudinatumsa.com"
+        //NEXT_PUBLIC_BASE_URL: "http://localhost:3002"
+        NEXT_PUBLIC_BASE_URL: "https://api.gudinatumsa.com"
     },
     webpack: (config) => {
         // Disable canvas and encoding modules (for @react-pdf-viewer)
