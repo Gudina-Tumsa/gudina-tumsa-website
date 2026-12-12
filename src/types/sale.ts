@@ -86,3 +86,37 @@ export interface MySalesResponse {
         sales: MySaleEntry[];
     };
 }
+
+// GET /api/sales/owner — sales of the books the current user owns (no buyer details).
+export interface OwnerBook {
+    _id: string;
+    title: string;
+    author: string;
+    coverImageUrl: string;
+    contentType: string;
+    price: number;
+    salesCount: number;
+    revenue: number;
+}
+
+export interface OwnerSale {
+    _id: string;
+    bookId: string;
+    title: string;
+    amount: number;
+    method: PaymentMethod | null;
+    status: "completed" | "refunded";
+    createdAt: string;
+}
+
+export interface OwnerSalesResponse {
+    success: boolean;
+    data: {
+        summary: { totalSales: number; totalRevenue: number; refundedCount: number };
+        books: OwnerBook[];
+        sales: OwnerSale[];
+        total: number;
+        page: number;
+        limit: number;
+    };
+}

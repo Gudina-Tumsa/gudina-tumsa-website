@@ -5,6 +5,7 @@ import {
     GetSaleResponse,
     HasPurchasedResponse,
     MySalesResponse,
+    OwnerSalesResponse,
 } from '@/types/sale';
 
 interface ApiErrorBody {
@@ -118,6 +119,21 @@ export const getMySales = async (token: string): Promise<MySalesResponse> => {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+        },
+    });
+
+    if (!response.ok) {
+        return parseErrorAndThrow(response);
+    }
+
+    return response.json();
+};
+
+export const getOwnerSales = async (token: string, page = 1, limit = 20): Promise<OwnerSalesResponse> => {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/sales/owner?page=${page}&limit=${limit}`, {
+        method: 'GET',
+        headers: {
             'Authorization': `Bearer ${token}`,
         },
     });

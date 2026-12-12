@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import {usePathname, useRouter} from "next/navigation";
 import {logoutAuth} from "@/lib/api/auth";
+import {getOwnerSales} from "@/lib/api/sales";
 import {useSelector, useDispatch} from "react-redux";
 import {persistor, RootState} from "@/app/store/store";
 import { logout } from '@/app/store/features/userSlice';
@@ -25,6 +26,20 @@ export function NavMain() {
     const currentDeviceId = typeof navigator !== "undefined" ? navigator.userAgent : "";
     const user = useSelector((state: RootState) => state.user);
 
+    // "Book sales" only appears for people an admin has attached to a book as owner.
+    const [isBookOwner, setIsBookOwner] = useState(false);
+    const token = user?.session?.token;
+
+    useEffect(() => {
+        setIsBookOwner(false);
+        if (!token) return;
+        let stale = false;
+        getOwnerSales(token, 1, 1)
+            .then((res) => !stale && setIsBookOwner(res.data.books.length > 0))
+            .catch(() => {});
+        return () => { stale = true; };
+    }, [token]);
+
     const activityItems = [
         { title: "Reading", url: "/reading", count: 1, requireLogin: true },
         { title: "Completed", url: "/completed", count: 0, requireLogin: true },
@@ -36,6 +51,7 @@ export function NavMain() {
         { title: "Browse", url: "/browse", requireLogin: false },
         { title: "Marketplace", url: "/marketplace", requireLogin: true },
         { title: "Shop", url: "/shop", requireLogin: false },
+        ...(isBookOwner ? [{ title: "Book sales", url: "/book-sales", requireLogin: true }] : []),
     ];
 
     useEffect(() => {
