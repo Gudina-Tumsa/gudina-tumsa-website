@@ -47,7 +47,7 @@ export default function Page() {
     useEffect(() => {
         const fetchFinishedBooks = async () => {
             try {
-                const token = user?.user?.token;
+                const token = user?.session?.token;
                 const response = await getCompletedBooks(token ?? "");
                 setBooks(response?.data?.books ?? []);
             } catch (err: unknown) {
@@ -58,7 +58,7 @@ export default function Page() {
             }
         };
         fetchFinishedBooks();
-    }, [user?.user?.token]);
+    }, [user?.session?.token]);
 
     return (
         <SidebarLayout>

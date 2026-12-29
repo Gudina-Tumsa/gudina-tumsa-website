@@ -40,7 +40,7 @@ export default function DeleteAccountPage() {
                         <li>Open the app and go to your Profile / Settings.</li>
                         <li>Tap "Delete Account" (if available).</li>
                         <li>
-                            If unavailable, email <span className="text-[#C084FC]">privacy@gudinatumsa.com</span> with your username and registered email.
+                            If unavailable, email <span className="text-[#C084FC]">info@gudinaandtsehaylegacy.org</span> with your username and registered email.
                         </li>
                         <li>You will receive a confirmation once your account is deleted.</li>
                     </ol>
@@ -71,7 +71,7 @@ export default function DeleteAccountPage() {
 
                 <div className="p-4 bg-white/5 rounded-xl border border-white/10">
                     <p className="text-gray-300">
-                        If you only want to remove some of your data but keep your account, please contact us at <span className="text-[#C084FC]">privacy@gudinatumsa.com</span>.
+                        If you only want to remove some of your data but keep your account, please contact us at <span className="text-[#C084FC]">info@gudinaandtsehaylegacy.org</span>.
                     </p>
                 </div>
             </div>

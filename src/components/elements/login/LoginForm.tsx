@@ -32,7 +32,6 @@ const LoginForm = () => {
             localStorage.setItem("refreshToken", response.data.session.refreshToken);
 
             dispatch(loginSuccess(response));
-            console.log(response);
             router.push("/home");
         } catch (err) {
             setError(err instanceof Error ? err.message : "An unknown error occurred");

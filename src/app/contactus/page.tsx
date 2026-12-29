@@ -202,7 +202,9 @@ const ContactPage = () => {
 
                             <div>
                                 <h3 className="font-semibold text-lg mb-2">Email</h3>
-                                <p className="text-gray-700">email@gmail.com</p>
+                                <p className="text-gray-700">
+                                    <a href="mailto:info@gudinaandtsehaylegacy.org" className="hover:underline">info@gudinaandtsehaylegacy.org</a>
+                                </p>
                             </div>
 
                             <div>

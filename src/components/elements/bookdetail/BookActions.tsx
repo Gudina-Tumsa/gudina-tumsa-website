@@ -57,7 +57,7 @@ const BookActions = ({ bookData }: { bookData: BookData }) => {
     useEffect(() => {
         if (!bookData.payable || !user?.session?.token) return;
 
-        hasPurchased(user.user.token, bookData._id)
+        hasPurchased(user.session.token, bookData._id)
             .then((response) => setIsOwned(response.data.purchased))
             .catch((err) => console.error("Failed to check purchase status:", err));
     }, [bookData._id, bookData.payable, user?.session?.token]);
@@ -353,7 +353,7 @@ const BookActions = ({ bookData }: { bookData: BookData }) => {
             {showPurchaseModal && user?.session?.token && (
                 <PurchaseModal
                     book={bookData}
-                    token={user.user.token}
+                    token={user.session.token}
                     onClose={() => setShowPurchaseModal(false)}
                     onPurchased={() => setIsOwned(true)}
                 />

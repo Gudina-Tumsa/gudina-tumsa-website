@@ -254,7 +254,7 @@ export default function Home() {
             // downloading the whole file; pdf.js then range-loads only the pages it needs.
             const response = await fetch(bookUrl, {
                 headers: {
-                    'Authorization': `Bearer ${user?.user?.token ?? ""}`,
+                    'Authorization': `Bearer ${user?.session?.token ?? ""}`,
                     'Range': 'bytes=0-0',
                 },
             });
@@ -277,7 +277,7 @@ export default function Home() {
                 // epub.js needs the whole archive
                 const full = await fetch(bookUrl, {
                     headers: {
-                        'Authorization': `Bearer ${user?.user?.token ?? ""}`,
+                        'Authorization': `Bearer ${user?.session?.token ?? ""}`,
                     },
                 });
                 if (!full.ok) throw new Error("Failed to fetch book");
@@ -416,7 +416,7 @@ export default function Home() {
                     <div style={{ height: "100vh" }}>
                         <Viewer
                             fileUrl={pdfUrl}
-                            httpHeaders={{ Authorization: `Bearer ${user?.user?.token ?? ""}` }}
+                            httpHeaders={{ Authorization: `Bearer ${user?.session?.token ?? ""}` }}
                             // Only fetch the byte ranges for pages being viewed: no streaming the
                             // whole file in the background (it competes with the range requests).
                             transformGetDocumentParams={(options) =>

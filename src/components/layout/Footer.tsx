@@ -6,12 +6,12 @@ function StoreButtons() {
 
         <div className="flex flex-col sm:flex-row gap-4 mt-6 mb-8">
 
-            <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                title="Coming soon"
-                className="px-3 flex items-center justify-center w-full sm:w-48 h-14 text-white bg-black/60 rounded-xl cursor-not-allowed opacity-70"
+            {/* App Store Button */}
+            <a
+                href="https://apps.apple.com/app/gt-library/id6797479820"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 flex items-center justify-center w-full sm:w-48 h-14 text-white bg-black rounded-xl"
             >
                 <div className="mr-3">
                     <svg viewBox="0 0 384 512" width="30">
@@ -22,10 +22,10 @@ function StoreButtons() {
                     </svg>
                 </div>
                 <div className="text-left">
-                    <div className="text-xs">Coming soon on the</div>
+                    <div className="text-xs">Download on the</div>
                     <div className="-mt-1 font-sans text-md font-semibold">App Store</div>
                 </div>
-            </button>
+            </a>
 
             {/* Google Play Button */}
             <a
